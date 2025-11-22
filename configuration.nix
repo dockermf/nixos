@@ -1,6 +1,7 @@
 { config, lib, pkgs, ...
 }:
-        #sha256 = "0q3lv288xlzxczh6lc5lcw0zj9qskvjw3pzsrgvdh8rl8ibyq75s";
+# home-manager's sha256 sum
+#sha256 = "0q3lv288xlzxczh6lc5lcw0zj9qskvjw3pzsrgvdh8rl8ibyq75s";
 {
     imports = [
         # Include the results of the hardware scan.

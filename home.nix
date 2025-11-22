@@ -4,7 +4,9 @@
     lib,
     ...
 }:
-
+let
+    nightlight-config = builtins.readFile ./home/night-light.conf;
+in
 {
     imports = [
         ./home/services/hyprland.nix
@@ -18,7 +20,7 @@
         "xdg-desktop-autostart.target"
     ];
 
-    xdg.configFile."/home/regular/.config/hypr/shaders/night.glsl".text = builtins.readFile ./home/night-light.conf;
+    xdg.configFile."hypr/shaders/night.glsl".text = nightlight-config;
 
     home = {
         username = "regular";

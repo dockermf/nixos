@@ -1,0 +1,16 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 35,
+    "output": "eDP-1",
+    "modules-left": [ ],
+    "modules-center": [ ],
+    "modules-right": [ "custom/battery", "network", "battery", "temperature", "clock" ],
+
+    "custom/battery": {
+        "format": "{icon} {capacity}%",
+        "format-charging": "B {capacity}%",
+        "format-icons": [ "a", "b", "c", "d", "e", "f", "g", "l", "i", "k" ],
+        "tooltip-format": "Battery is at {capacity}%"
+    }
+}
