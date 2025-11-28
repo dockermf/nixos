@@ -114,7 +114,7 @@
         shell = pkgs.bash;
         home = "/home/regular";
         openssh.authorizedKeys.keys = [
-            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA0UD1m8dv0sWC8eiy6jnlTq1Y+hbWdXyBuVQ1uz5wS3 u0_a264@localhost"
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIByE7d96uQAoX2e4yPGAoYibiuYzJ0KUS3f178+fQCYM u0_a293@localhost"
         ];
         # packages = with pkgs; [
         #   tree
@@ -125,13 +125,15 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
     environment.systemPackages = with pkgs; [
+        v2raya
         file
         cargo
         os-prober
         git
         vim
+        nekoray
         gcc
-        gammastep
+        home-manager
         foot
         rofi-wayland
         wl-clipboard
@@ -156,7 +158,14 @@
     services.xray = {
         enable = true;
         settings = null;
-        settingsFile = "/etc/xray/client.json";
+        settingsFile = "/etc/xray/vless-reality.json";
+    };
+
+    systemd.services.xray = {
+        serviceConfig = {
+            LogsDirectory = "xray";
+            LogsDirectoryMode = "0755";
+        };
     };
 
     services.openssh = {
@@ -172,9 +181,23 @@
         };
     };
 
-    # networking.firewall.allowedTCPPorts = [ ... ];
-    # networking.firewall.allowedUDPPorts = [ ... ];
-    # networking.firewall.enable = false;
+    networking.firewall = {
+        enable = true;
+        allowedTCPPorts = [
+            22
+            80
+            443
+            10808
+            10809
+        ];
+        allowedUDPPorts = [
+            22
+            80
+            443
+            10808
+            10809
+        ];
+    };
 
     # Copy the NixOS configuration file and link it from the resulting system
     # (/run/current-system/configuration.nix). This is useful in case you

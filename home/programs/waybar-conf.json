@@ -1,16 +1,17 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 35,
+    "height": 25,
     "output": "eDP-1",
     "modules-left": [ ],
     "modules-center": [ ],
-    "modules-right": [ "custom/battery", "network", "battery", "temperature", "clock" ],
+    "modules-right": [ "network", "battery", "temperature", "clock" ],
 
-    "custom/battery": {
-        "format": "{icon} {capacity}%",
-        "format-charging": "B {capacity}%",
-        "format-icons": [ "a", "b", "c", "d", "e", "f", "g", "l", "i", "k" ],
+    "battery": {
+        "interval": 60,
+        "format": "{icon}",
+        "format-charging": "{icon} {capacity}%",
+        "format-icons": [ "low", "b", "c", "d", "e", "f", "g", "l", "i", "k" ],
         "tooltip-format": "Battery is at {capacity}%"
     }
 }

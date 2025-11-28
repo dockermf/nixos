@@ -1,0 +1,80 @@
+{
+	"log": {
+		"loglevel": "info",
+        "access": "/var/log/xray/access.log", // redundant for client side
+        "error": "/var/log/xray/error.log",
+        "dnsLog": false,
+        "maskAddress": ""
+	},
+	"inbounds": [
+		{
+			"tag": "socks",
+			"port": 10808,
+			"listen": "127.0.0.1",
+			"protocol": "socks",
+			"settings": {
+				"udp": true
+			}
+		},
+		{
+			"tag": "http",
+			"port": 10809,
+			"listen": "127.0.0.1", 
+			"protocol": "http"
+		},
+        {
+            "tag": "transparent",
+            "port": 10810,
+            "listen": "127.0.0.1",
+            "protocol": "dokodemo-door",
+            "settings": {
+                "network": "tcp,udp",
+                "followRedirect": true
+            },
+            "sniffing": {
+                "enabled": true,
+                "destOverride": [ "http", "tls" ]
+            }
+        }
+	],
+	"outbounds": [
+		{
+			"tag": "reality-proxy",
+			"protocol": "vless",
+			"settings": {
+				"vnext": [
+					{
+						"address": "remote.isgood.host",
+						"port": 443,
+						"users": [
+							{
+								"id": "de417f00-5756-44d3-9719-01c82ee19142",
+								"flow": "xtls-rprx-vision",
+								"encryption": "none"
+							}
+						]
+					}
+				]
+			},
+			"streamSettings": {
+				"network": "tcp",
+				"security": "reality",
+				"realitySettings": {
+					"show": true,
+					"fingerprint": "chrome", 
+					"serverName": "yandex.ru",
+					"publicKey": "KXCYQ__nm3D4UnsdQfK4kzzYCD8ZN2fZ-xhHGaaxDz4", 
+					"shortId": "9d"
+				}
+			}
+		},
+		{
+			"tag": "direct",
+			"protocol": "freedom"
+		},
+		{
+			"tag": "block", 
+			"protocol": "blackhole"
+		}
+	]
+}

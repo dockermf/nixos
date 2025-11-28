@@ -1,0 +1,56 @@
+{
+	"log": {
+		"loglevel": "info",
+        "access": "/var/log/xray/access.log", // redundant for client side
+        "error": "/var/log/xray/error.log",
+        "dnsLog": false,
+        "maskAddress": ""
+	},
+	"inbounds": [
+		{
+			"tag": "socks",
+			"port": 10808,
+			"listen": "127.0.0.1",
+			"protocol": "socks",
+			"settings": {
+				"udp": true
+			}
+		},
+		{
+			"tag": "http",
+			"port": 10809,
+			"listen": "127.0.0.1", 
+			"protocol": "http"
+		}
+	],
+	"outbounds": [
+		{
+			"tag": "proxy",
+			"protocol": "shadowsocks",
+			"settings": {
+                "servers": [
+                    {
+                        //"email": "regular@nixos",
+                        "address": "remote.isgood.host",
+                        "port": 10893,
+                        "method": "2022-blake3-aes-128-gcm",
+                        "password": "d4go/a8NcWyc4gKjHpD5sg==",
+                        "uot": false,
+                    }
+                ]
+			},
+			"streamSettings": {
+				"network": "tcp",
+				"security": "none"
+			}
+		},
+		{
+			"tag": "direct",
+			"protocol": "freedom"
+		},
+		{
+			"tag": "block", 
+			"protocol": "blackhole"
+		}
+	]
+}
